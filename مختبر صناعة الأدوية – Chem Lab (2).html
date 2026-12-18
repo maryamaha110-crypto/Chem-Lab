@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مختبر صناعة الأدوية – Chem Lab</title>
+<meta name="claude:search" content="لعبة تعليمية عربية تفاعلية لطالبات الثانوية: مختبر كيميائي افتراضي ثلاثي الأبعاد لأربعة أدوية (باراسيتامول، إيبوبروفين، أسبرين، سيتريزين) مع سحب وإفلات المكونات، محاكاة خلط، نموذج جزيء قابل للتدوير يوضح الروابط التساهمية، واختبار قصير. بتدرجات الأزرق. تشبه المختبرات الافتراضية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sky:#e0f2fe;--lt:#bae6fd;--card:#dbeafe;--roy:#1d4ed8;--dk:#0b2a5b;--w:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,#f0f9ff 0,var(--sky) 45%,#93c5fd 100%) fixed;color:var(--dk);min-height:100vh;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-bottom:2px solid var(--lt);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+h1{font-size:clamp(16px,4vw,24px);margin:0;color:var(--roy)}
+h2{color:var(--roy);margin:.3em 0}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:12px 18px;background:var(--roy);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--dk),0 8px 14px #1e3a8a55;transition:.15s;min-height:48px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dk)}
+.btn.s{background:var(--w);color:var(--roy);box-shadow:0 5px 0 #93c5fd}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;perspective:900px}
+.dc{background:linear-gradient(145deg,#fff,var(--card));border:3px solid var(--dk);border-radius:22px;padding:18px;text-align:center;cursor:pointer;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s;box-shadow:0 12px 24px #1e3a8a44;font:inherit;color:var(--dk)}
+.dc:hover,.dc:focus-visible{transform:rotateX(8deg) rotateY(-10deg) translateY(-6px);box-shadow:0 22px 30px #1e3a8a66}
+.dc b{display:block;font-size:22px;color:var(--roy)}.dc small{display:block;direction:ltr}
+.pill3{width:90px;height:44px;margin:8px auto 14px;border-radius:22px;background:linear-gradient(90deg,var(--roy) 50%,#fff 50%);border:3px solid var(--dk);transform:translateZ(40px) rotate(-20deg);box-shadow:0 8px 12px #0b2a5b55}
+.pill3.t{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lt) 70%);}
+.lab{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:800px){.lab{grid-template-columns:1.1fr 1fr}}
+.bench{position:relative;min-height:400px;border-radius:24px;background:linear-gradient(#bfdbfe 0 62%,#1e40af 62% 66%,#1e3a8a 66%);border:3px solid var(--dk);overflow:hidden;perspective:800px;box-shadow:inset 0 0 60px #fff8}
+.shelf{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+.bot{width:26px;height:54px;border-radius:6px 6px 10px 10px;background:linear-gradient(90deg,#fff9,#60a5fa99);border:2px solid var(--dk)}
+.bot:nth-child(2){height:40px;background:linear-gradient(90deg,#fff9,#1d4ed899)}.bot:nth-child(3){height:64px}
+#flask{position:absolute;left:50%;bottom:26%;width:210px;transform:translateX(-50%) rotateY(-12deg);filter:drop-shadow(0 18px 14px #0b2a5b66);transform-style:preserve-3d}
+#flask.mix{animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+#liq{transition:y .8s,fill .8s}
+.wave{animation:wv 1.4s linear infinite}@keyframes wv{to{transform:translateX(-40px)}}
+.mix .wave{animation-duration:.4s}
+.bub{position:absolute;bottom:30%;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.8;animation:up 1.6s ease-in infinite}
+@keyframes up{to{transform:translateY(-190px) scale(.4);opacity:0}}
+.stir{position:absolute;left:50%;bottom:40%;width:8px;height:150px;background:linear-gradient(#fff,var(--roy));border-radius:4px;transform-origin:50% 100%;opacity:.0;transition:.3s}
+.mix .stir{opacity:1}
+.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ing{touch-action:none;user-select:none;cursor:grab;padding:12px 8px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#fff,var(--card));border:3px solid var(--dk);box-shadow:0 5px 0 var(--dk);font-weight:800;line-height:1.3}
+.ing small{display:block;direction:ltr;font-weight:400;color:var(--roy)}
+.ing.used{opacity:.35;pointer-events:none;filter:grayscale(1)}
+.ing.a{border-color:var(--roy);background:linear-gradient(145deg,#eff6ff,var(--lt))}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotateX(20deg) scale(1.1);width:130px;opacity:.95}
+.fall{position:fixed;z-index:99;pointer-events:none;transition:all .7s cubic-bezier(.5,0,.8,.6)}
+.panel{background:rgba(255,255,255,.75);border:3px solid var(--lt);border-radius:18px;padding:14px;margin:10px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--roy);color:#fff;font-size:13px}.tag.e{background:var(--dk)}
+.f{direction:ltr;display:inline-block;font-weight:800;background:#fff;border:2px solid var(--lt);border-radius:8px;padding:0 8px}
+.steps{display:flex;gap:6px;justify-content:center;margin:6px 0}.steps i{width:30px;height:10px;border-radius:5px;background:#fff;border:2px solid var(--dk)}.steps i.on{background:var(--roy)}
+#msg{min-height:26px;font-weight:700;text-align:center}
+.stage{height:180px;perspective:700px;display:flex;align-items:center;justify-content:center;gap:24px;background:linear-gradient(#bfdbfe,#60a5fa);border-radius:20px;border:3px solid var(--dk)}
+.pl{animation:spin 4s linear infinite;transform-style:preserve-3d}@keyframes spin{to{transform:rotateY(360deg) rotateX(20deg)}}
+.tab{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfdbfe 70%);border:3px solid var(--dk);box-shadow:inset -6px -8px 0 #93c5fd}
+.cap{width:96px;height:42px;border-radius:21px;background:linear-gradient(90deg,var(--roy) 50%,#fff 50%);border:3px solid var(--dk)}
+canvas{width:100%;height:340px;background:radial-gradient(#fff,#dbeafe);border-radius:18px;border:3px solid var(--dk);touch-action:none;cursor:grab}
+.lg span{display:inline-flex;align-items:center;gap:4px;margin:2px 8px;font-weight:700}.lg i{width:16px;height:16px;border-radius:50%;border:2px solid var(--dk)}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;font:inherit;font-weight:700;font-size:17px;padding:12px;border-radius:14px;border:3px solid var(--lt);background:#fff;color:var(--dk);cursor:pointer}
+.opt.ok{background:var(--roy);color:#fff;border-color:var(--dk)}.opt.no{background:#e2e8f0;text-decoration:line-through}
+.hid{display:none!important}
+.note{font-size:13px;background:#eff6ff;border-right:5px solid var(--roy);padding:8px 10px;border-radius:8px}
+dialog{border:3px solid var(--dk);border-radius:20px;background:var(--sky);color:var(--dk);font-family:inherit;max-width:92vw}
+</style>
+</head>
+<body>
+<header><h1>🧪 مختبر صناعة الأدوية – Chem Lab</h1><div style="display:flex;gap:8px"><button class="btn s" id="hb">القائمة</button><button class="btn" id="sb">مشاركة اللعبة</button></div></header>
+<main>
+<section id="home"></section>
+<section id="lab" class="hid"></section>
+<section id="res" class="hid"></section>
+<section id="quiz" class="hid"></section>
+</main>
+<dialog id="dlg"><h2>مشاركة اللعبة</h2><div class="row" style="flex-direction:column"><button class="btn" id="cp">نسخ الرابط</button><a class="btn" id="wa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">مشاركة عبر واتساب</a><button class="btn s" id="ns">مشاركة بوسيلة أخرى</button><button class="btn s" id="cl">إغلاق</button></div><div id="cm" class="note"></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const X={
+starch:{ar:'النشا',en:'Starch',f:'(C6H10O5)n',fn:'مادة مفتِّتة تساعد القرص على التفكك بعد ابتلاعه',i:'كربوهيدرات عديدة التسكّر مصدرها النباتات.'},
+mcc:{ar:'سليلوز دقيق التبلور',en:'Microcrystalline cellulose',f:'(C6H10O5)n',fn:'مادة حاشية تمنح القرص تماسكًا وحجمًا مناسبًا',i:'مشتق من ألياف النبات ولا يذوب في الماء.'},
+mg:{ar:'ستيرات المغنيسيوم',en:'Magnesium stearate',f:'Mg(C18H35O2)2',fn:'مزلِّق يمنع التصاق المسحوق بالآلات',i:'ملح لحمض دهني طويل السلسلة.'},
+pov:{ar:'بوفيدون',en:'Povidone',f:'(C6H9NO)n',fn:'رابط يجمع الحبيبات معًا',i:'بوليمر قابل للذوبان في الماء.'},
+sil:{ar:'ثاني أكسيد السيليكون الغروي',en:'Colloidal silicon dioxide',f:'SiO2',fn:'يحسّن انسيابية المسحوق',i:'مسحوق ناعم جدًا يمنع التكتّل.'},
+lac:{ar:'اللاكتوز',en:'Lactose',f:'C12H22O11',fn:'مادة حاشية تكمل حجم القرص',i:'سكر ثنائي موجود في الحليب.'},
+gel:{ar:'الجيلاتين',en:'Gelatin',f:'—',fn:'يكوّن غلاف الكبسولة',i:'بروتين يتشكّل منه غلاف قابل للذوبان في الجسم.'},
+hp:{ar:'هيبروميلوز',en:'Hypromellose',f:'—',fn:'مادة طلاء تحمي القرص وتسهّل بلعه',i:'مشتق من السليلوز يكوّن طبقة رقيقة.'}};
+const act=(ar,en,f,fn,i)=>({ar,en,f,fn,i,a:1});
+const DR=[
+{id:'para',ar:'الباراسيتامول',en:'Paracetamol',f:'C8H9NO2',form:'t',ing:[act('باراسيتامول','Paracetamol','C8H9NO2','المادة الفعالة: تخفّف الألم وتخفض الحرارة','تحتوي حلقة بنزين ومجموعة أميد ومجموعة هيدروكسيل.'),X.starch,X.pov,X.mg],
+ bonds:['C=C و C–C في حلقة البنزين (تساهمية).','C=O ثنائية في مجموعة الأميد.','C–N و N–H و O–H و C–H أحادية تشترك فيها الذرات بزوج إلكترونات.'],
+ q:[['ما الصيغة الجزيئية للباراسيتامول؟',['C8H9NO2','C9H8O4','C13H18O2'],0],['أي رابطة ثنائية تساهمية موجودة في جزيئه؟',['C=O في مجموعة الأميد','Na–Cl','Mg–O'],0],['ما وظيفة المادة الفعالة؟',['إحداث التأثير الدوائي','منع التصاق المسحوق فقط','إعطاء القرص لونًا'],0]]},
+{id:'ibu',ar:'الإيبوبروفين',en:'Ibuprofen',f:'C13H18O2',form:'c',ing:[act('إيبوبروفين','Ibuprofen','C13H18O2','المادة الفعالة: تخفّف الألم والالتهاب','يحتوي حلقة بنزين ومجموعة كربوكسيل COOH.'),X.gel,X.sil,X.mg],
+ bonds:['C=C و C–C في الحلقة وفي السلاسل الكربونية.','C=O ثنائية في مجموعة الكربوكسيل.','O–H و C–H أحادية تساهمية.'],
+ q:[['ما الصيغة الجزيئية للإيبوبروفين؟',['C13H18O2','C8H9NO2','C21H25ClN2O3'],0],['أي مجموعة وظيفية فيه تحوي C=O و O–H؟',['الكربوكسيل COOH','الأمين فقط','الكلور'],0],['وظيفة ستيرات المغنيسيوم؟',['مزلِّق يمنع الالتصاق','المادة الفعالة','تكوين الغلاف'],0]]},
+{id:'asp',ar:'الأسبرين',en:'Aspirin',f:'C9H8O4',form:'t',ing:[act('حمض الأسيتيل ساليسيليك','Acetylsalicylic acid','C9H8O4','المادة الفعالة: تخفّف الألم والحرارة والالتهاب','يحتوي مجموعة إستر ومجموعة كربوكسيل على حلقة بنزين.'),X.starch,X.mcc,X.sil],
+ bonds:['C=C و C–C في حلقة البنزين.','رابطتان C=O ثنائيتان (إستر وكربوكسيل).','C–O و O–H و C–H أحادية.'],
+ q:[['كم ذرة أكسجين في جزيء الأسبرين؟',['4','2','3'],0],['ما نوع الروابط بين ذرات الجزيء؟',['تساهمية بين لافلزات','أيونية','فلزية'],0],['ما الصيغة الجزيئية للأسبرين؟',['C9H8O4','C13H18O2','C8H9NO2'],0]]},
+{id:'cet',ar:'السيتريزين',en:'Cetirizine',f:'C21H25ClN2O3',form:'t',ing:[act('سيتريزين','Cetirizine','C21H25ClN2O3','المادة الفعالة: تخفّف أعراض الحساسية','يحتوي حلقتي بنزين وحلقة بيبرازين وذرة كلور.'),X.lac,X.mg,X.hp],
+ bonds:['C=C و C–C في حلقتي البنزين.','C–Cl أحادية تساهمية بين الكربون والكلور.','C–N في حلقة البيبرازين، وC=O في مجموعة الكربوكسيل.'],
+ q:[['ترتبط ذرة الكلور بالحلقة برابطة:',['تساهمية أحادية C–Cl','أيونية','هيدروجينية فقط'],0],['وظيفة اللاكتوز في القرص:',['مادة حاشية تكمل الحجم','المادة الفعالة','سبب التأثير الدوائي'],0],['كم ذرة نيتروجين في السيتريزين؟',['2','1','3'],0]]}];
+// ---- molecules (heavy atoms only, hydrogens hidden)
+function M(){const a=[],b=[];const A=(e,x,y,z=0)=>(a.push({e,x,y,z}),a.length-1),B=(i,j,o=1)=>b.push([i,j,o]);
+const ring=(cx,cy,cz,r,rot,els,d=1)=>{const s=[];for(let k=0;k<6;k++){const t=rot+k*Math.PI/3;s.push(A(els[k]||'C',cx+r*Math.cos(t),cy+r*Math.sin(t),cz))}for(let k=0;k<6;k++)B(s[k],s[(k+1)%6],d&&k%2==0?2:1);return s};
+const ext=(i,cx,cy,d)=>{const p=a[i],dx=p.x-cx,dy=p.y-cy,l=Math.hypot(dx,dy);return[p.x+dx/l*d,p.y+dy/l*d]};
+return{a,b,A,B,ring,ext}}
+const MOL={};
+(()=>{let m=M(),r=m.ring(0,0,0,1.4,0,[]),o=m.A('O',...m.ext(r[0],0,0,1.3),.4);m.B(r[0],o);
+let n=m.A('N',...m.ext(r[3],0,0,1.3),0),c=m.A('C',-3.9,1.1,.3),oo=m.A('O',-3.4,2.4,.3),c2=m.A('C',-5.3,1.1,.3);m.B(r[3],n);m.B(n,c);m.B(c,oo,2);m.B(c,c2);MOL.para=m;
+m=M();r=m.ring(0,0,0,1.4,0,[]);let q=[m.A('C',2.9,.6,.2),m.A('C',4.3,.1,.4),m.A('C',5,1.3,.2),m.A('C',5,-1,.6)];m.B(r[0],q[0]);m.B(q[0],q[1]);m.B(q[1],q[2]);m.B(q[1],q[3]);
+let h=m.A('C',-2.9,.6,.2),h2=m.A('C',-3.4,1.9,.5),h3=m.A('C',-4,-.3,0),h4=m.A('O',-3.8,-1.6,.2),h5=m.A('O',-5.3,.1,-.2);m.B(r[3],h);m.B(h,h2);m.B(h,h3);m.B(h3,h4,2);m.B(h3,h5);MOL.ibu=m;
+m=M();r=m.ring(0,0,0,1.4,0,[]);o=m.A('O',2.7,.7,.3);m.B(r[0],o);c=m.A('C',3.9,0,.3);m.B(o,c);m.B(c,m.A('O',3.9,-1.3,.3),2);m.B(c,m.A('C',5.2,.7,.3));
+c=m.A('C',1.3,2.5,0);m.B(r[1],c);m.B(c,m.A('O',2.5,3.1,.2),2);m.B(c,m.A('O',.5,3.6,-.2));MOL.asp=m;
+m=M();let r1=m.ring(-5,0,0,1.4,0,[]),cl=m.A('Cl',...m.ext(r1[3],-5,0,1.7),0);m.B(r1[3],cl);let ch=m.A('C',-2.2,0,.4);m.B(r1[0],ch);
+let r2=m.ring(-1.8,2.8,.6,1.4,0,[]),best=r2.reduce((p,i)=>Math.hypot(m.a[i].x-m.a[ch].x,m.a[i].y-m.a[ch].y)<Math.hypot(m.a[p].x-m.a[ch].x,m.a[p].y-m.a[ch].y)?i:p,r2[0]);m.B(ch,best);
+let r3=m.ring(1.6,-.6,.4,1.4,0,['N','C','C','N','C','C'],0);m.B(ch,r3[3]);
+let p1=m.A('C',4.2,-1.4,.6),p2=m.A('C',5.5,-.7,.3),p3=m.A('O',6.7,-1.5,.6),p4=m.A('C',8,-.9,.3),p5=m.A('C',9.2,-1.7,.6);m.B(r3[0],p1);m.B(p1,p2);m.B(p2,p3);m.B(p3,p4);m.B(p4,p5);m.B(p5,m.A('O',9.2,-3,.6),2);m.B(p5,m.A('O',10.5,-1,.3));MOL.cet=m})();
+for(const k in MOL){const m=MOL[k],n=m.a.length;m.cx=m.a.reduce((s,p)=>s+p.x,0)/n;m.cy=m.a.reduce((s,p)=>s+p.y,0)/n;m.cz=m.a.reduce((s,p)=>s+p.z,0)/n;m.ext=Math.max(...m.a.map(p=>Math.hypot(p.x-m.cx,p.y-m.cy)))}
+const EC={C:['#0b2a5b','#fff',13],O:['#7dd3fc','#0b2a5b',12],N:['#2563eb','#fff',12],Cl:['#ffffff','#0b2a5b',15]};
+function viewer(cv,m){const st={rx:.4,ry:.5,z:1,auto:1};const dpr=devicePixelRatio||1;
+const fit=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr};fit();
+const ps=new Map();let lastd=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.clientX,e.clientY]);st.auto=0};
+cv.onpointermove=e=>{const p=ps.get(e.pointerId);if(!p)return;if(ps.size==2){const v=[...ps.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(lastd)st.z=Math.min(3,Math.max(.4,st.z*d/lastd));lastd=d;ps.set(e.pointerId,[e.clientX,e.clientY]);return}
+st.ry+=(e.clientX-p[0])*.01;st.rx+=(e.clientY-p[1])*.01;ps.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointerup=cv.onpointercancel=e=>{ps.delete(e.pointerId);lastd=0};
+cv.onwheel=e=>{e.preventDefault();st.z=Math.min(3,Math.max(.4,st.z*(e.deltaY<0?1.1:.9)))};
+let raf;const draw=()=>{if(!cv.isConnected||cv.offsetParent===null&&raf>0){raf=requestAnimationFrame(draw);return}
+const c=cv.getContext('2d'),W=cv.width,H=cv.height;if(st.auto)st.ry+=.008;c.clearRect(0,0,W,H);
+const ca=Math.cos(st.ry),sa=Math.sin(st.ry),cb=Math.cos(st.rx),sb=Math.sin(st.rx),sc=Math.min(W,H*1.6)*.42/m.ext*st.z*.62*(W<H*1.3?1.15:1);
+const P=m.a.map(p=>{let x=p.x-m.cx,y=p.y-m.cy,z=p.z-m.cz,x1=x*ca+z*sa,z1=-x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb,f=1/(1+z2*.04);return{x:W/2+x1*sc*f,y:H/2+y1*sc*f,z:z2,f,e:p.e}});
+const it=[];m.b.forEach(([i,j,o])=>it.push({t:0,z:(P[i].z+P[j].z)/2-.01,i,j,o}));P.forEach(p=>it.push({t:1,z:p.z,p}));it.sort((u,v)=>v.z-u.z);
+for(const q of it){if(!q.t){const A=P[q.i],B=P[q.j],dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*4*dpr,ny=dx/l*4*dpr;c.strokeStyle='#1d4ed8';c.lineCap='round';c.lineWidth=5*dpr*A.f;
+if(q.o==2){for(const s of[-1,1]){c.beginPath();c.moveTo(A.x+nx*s*.6,A.y+ny*s*.6);c.lineTo(B.x+nx*s*.6,B.y+ny*s*.6);c.lineWidth=3.5*dpr*A.f;c.stroke()}}else{c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke()}}
+else{const p=q.p,[fc,tc,r]=EC[p.e],R=r*dpr*p.f*1.1,g=c.createRadialGradient(p.x-R*.3,p.y-R*.3,R*.1,p.x,p.y,R);g.addColorStop(0,'#fff');g.addColorStop(.35,fc);g.addColorStop(1,fc);c.fillStyle=fc;c.beginPath();c.arc(p.x,p.y,R,0,7);c.fill();c.strokeStyle='#0b2a5b';c.lineWidth=2*dpr;c.stroke();c.fillStyle=tc;c.font=`800 ${R*.95}px Tajawal,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(p.e,p.x,p.y+1)}}
+raf=requestAnimationFrame(draw)};raf=1;draw();
+return{zoom:k=>st.z=Math.min(3,Math.max(.4,st.z*k)),auto:()=>st.auto=!st.auto}}
+// ---- state
+let S={best:{}};try{S=JSON.parse(localStorage.getItem('chemlab')||'')||S}catch(e){}
+const save=()=>{try{localStorage.setItem('chemlab',JSON.stringify(S))}catch(e){}};
+const show=id=>{for(const s of['home','lab','res','quiz'])$('#'+s).classList.toggle('hid',s!=id);scrollTo(0,0)};
+const lvl=['#e0f2fe','#bae6fd','#7dd3fc','#60a5fa'];
+function home(){$('#home').innerHTML=`<div class="panel"><h2>اختاري دواءً لتبدأ تجربتك</h2><div class="note">محاكاة تعليمية بصرية فقط، وليست وصفة تصنيع حقيقية. لا يُنتج خلط هذه البطاقات دواءً صالحًا للاستعمال.</div></div><div class="grid">${DR.map(d=>`<button class="dc" data-id="${d.id}"><div class="pill3 ${d.form=='t'?'t':''}"></div><b>${d.ar}</b><small>${d.en}</small><small class="f">${d.f}</small><div style="margin-top:8px">${S.best[d.id]!=null?'أفضل نتيجة: '+S.best[d.id]+'/3':'لم تُجرَّب بعد'}</div></button>`).join('')}</div>`;
+document.querySelectorAll('.dc').forEach(b=>b.onclick=()=>lab(DR.find(d=>d.id==b.dataset.id)));show('home')}
+let cur,step,sel;
+function lab(d){cur=d;step=0;sel=null;const order=[...d.ing].sort(()=>Math.random()-.5);
+$('#lab').innerHTML=`<h2>${d.ar} <small class="f">${d.en}</small></h2><div class="lab"><div><div class="bench" id="bn"><div class="shelf"><div class="bot"></div><div class="bot"></div><div class="bot"></div></div>
+<svg id="flask" viewBox="0 0 200 260"><defs><clipPath id="cp"><path d="M80 10h40v70l55 130q8 25-15 25H40q-23 0-15-25L80 80z"/></clipPath><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bfdbfe" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs>
+<g clip-path="url(#cp)"><rect id="liq" x="0" y="236" width="200" height="260" fill="#e0f2fe"/><g class="wave"><path id="wv" d="M-40 236q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V270H-40z" fill="#fff" opacity=".35" transform="translate(0,0)"/></g></g>
+<path d="M80 10h40v70l55 130q8 25-15 25H40q-23 0-15-25L80 80z" fill="url(#gl)" stroke="#0b2a5b" stroke-width="4"/><rect x="74" y="4" width="52" height="10" rx="4" fill="#fff" stroke="#0b2a5b" stroke-width="3"/></svg>
+<div class="stir"></div></div>
+<div class="steps" id="st">${d.ing.map(()=>'<i></i>').join('')}</div><div id="msg">اسحبي البطاقات إلى الدورق بالترتيب</div>
+<div class="row"><button class="btn" id="mx" disabled>ابدئي الخلط</button><button class="btn s" id="rs">إعادة التجربة</button><button class="btn s" id="bk">العودة إلى الأدوية</button></div></div>
+<div><div class="panel" id="nx"></div><div class="tray" id="tr">${order.map(g=>`<div class="ing ${g.a?'a':''}" data-k="${d.ing.indexOf(g)}"><div>${g.ar}</div><small>${g.en}</small></div>`).join('')}</div>
+<div class="panel" id="info">اضغطي على أي بطاقة لمعرفة معلوماتها.</div><div class="note">المواد المساعدة هنا أمثلة تعليمية، وتختلف حسب الشركة المصنِّعة والشكل الصيدلاني.</div></div></div>`;
+$('#rs').onclick=()=>lab(d);$('#bk').onclick=home;$('#mx').onclick=mixIt;nextHint();bindDrag();show('lab')}
+function nextHint(){const g=cur.ing[step];$('#nx').innerHTML=g?`الخطوة ${step+1} من ${cur.ing.length}: أضيفي <b>${g.ar}</b>`:'أحسنتِ! أضيفت كل المكونات. اضغطي «ابدئي الخلط».'}
+function infoOf(g){$('#info').innerHTML=`<b style="font-size:19px">${g.ar}</b> <span class="f">${g.en}</span><br><span class="tag ${g.a?'':'e'}">${g.a?'مادة فعالة':'مادة مساعدة'}</span> ${g.f!='—'?`<span class="f">${g.f}</span>`:''}<p><b>الوظيفة:</b> ${g.fn}</p><p>${g.i}</p>`}
+function add(k,x,y){const g=cur.ing[k];if(k!=step){$('#msg').textContent='ليس الآن! الترتيب التعليمي يطلب: '+cur.ing[step].ar;$('#bn').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300});return}
+const el=document.querySelector(`.ing[data-k="${k}"]`);el.classList.add('used');const f=$('#flask').getBoundingClientRect(),n=document.createElement('div');n.className='ing fall';n.style.cssText=`left:${x-60}px;top:${y-30}px;width:120px`;n.innerHTML=`<div>${g.ar}</div>`;document.body.append(n);
+requestAnimationFrame(()=>{n.style.left=f.left+f.width/2-30+'px';n.style.top=f.top+30+'px';n.style.transform='rotateX(70deg) rotateZ(140deg) scale(.3)';n.style.opacity='.2'});setTimeout(()=>n.remove(),750);
+step++;setTimeout(()=>{const y=236-step*(150/cur.ing.length);$('#liq').setAttribute('y',y);$('#liq').setAttribute('fill',lvl[step-1]);$('#wv').parentNode.setAttribute('transform',`translate(0,${y-236})`);document.querySelectorAll('#st i').forEach((e,i)=>e.classList.toggle('on',i<step));$('#msg').textContent='✓ أُضيف: '+g.ar;infoOf(g);nextHint();if(step==cur.ing.length)$('#mx').disabled=false},600)}
+function bindDrag(){document.querySelectorAll('.ing').forEach(el=>{el.onpointerdown=e=>{e.preventDefault();const k=+el.dataset.k,sx=e.clientX,sy=e.clientY;let gh=null,mv=0;infoOf(cur.ing[k]);
+const m=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>8&&!gh){mv=1;gh=el.cloneNode(true);gh.className='ing ghost';document.body.append(gh)}if(gh){gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px'}};
+const u=ev=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);if(gh){gh.remove();const r=$('#bn').getBoundingClientRect(),fl=$('#flask').getBoundingClientRect();if(ev.clientX>fl.left-20&&ev.clientX<fl.right+20&&ev.clientY>fl.top-20&&ev.clientY<fl.bottom+20)add(k,ev.clientX,ev.clientY);else $('#msg').textContent='أفلتي البطاقة فوق الدورق'}else{if(!el.classList.contains('used'))$('#msg').textContent='اسحبي «'+cur.ing[k].ar+'» إلى الدورق، أو اضغطي مرتين للإضافة'}};
+addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)};el.ondblclick=()=>add(+el.dataset.k,innerWidth/2,innerHeight/2)})}
+function mixIt(){$('#mx').disabled=true;$('#msg').textContent='جارٍ الخلط... 🌀';$('#flask').classList.add('mix');const b=$('#bn');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='bub';e.style.left=45+Math.random()*10+'%';e.style.animationDelay=Math.random()*1.5+'s';b.append(e)}
+let h=0;const iv=setInterval(()=>{$('#liq').setAttribute('fill',lvl[h++%4])},250);setTimeout(()=>{clearInterval(iv);result()},3200)}
+let V;
+function result(){const d=cur,m=MOL[d.id],a=d.ing[0];const pl=d.form=='t'?'<div class="pl"><div class="tab"></div></div>'.repeat(3):'<div class="pl"><div class="cap"></div></div>'.repeat(3);
+const atoms=[...new Set(m.a.map(p=>p.e))];const nm={C:'الكربون',O:'الأكسجين',N:'النيتروجين',Cl:'الكلور'};
+const ro={C:'يكوّن الهيكل الأساسي بأربع روابط تساهمية',O:'يكوّن رابطتين تساهميتين',N:'يكوّن ثلاث روابط تساهمية',Cl:'يكوّن رابطة تساهمية واحدة'};
+$('#res').innerHTML=`<h2>🎉 اكتملت المحاكاة!</h2><div class="stage">${pl}</div><div class="panel"><b style="font-size:21px">${d.ar}</b> <span class="f">${d.en}</span><br>الشكل: ${d.form=='t'?'أقراص':'كبسولات'} — الصيغة الجزيئية: <span class="f">${d.f}</span><br>المادة الفعالة: ${a.ar}<div class="note" style="margin-top:8px">هذه محاكاة بصرية تعليمية، ولا تنتج دواءً حقيقيًا.</div></div>
+<canvas id="cv"></canvas><div class="row"><button class="btn s" id="zi">تكبير +</button><button class="btn s" id="zo">تصغير −</button><button class="btn s" id="au">إيقاف/تشغيل الدوران</button></div>
+<div class="panel lg"><b>مفتاح الذرات (الهيدروجين مخفي للتبسيط): </b>${atoms.map(e=>`<span><i style="background:${EC[e][0]}"></i>${nm[e]} ${e}</span>`).join('')}</div>
+<div class="panel"><h2>الروابط التساهمية في الجزيء</h2><ul>${d.bonds.map(x=>`<li>${x}</li>`).join('')}</ul><b>دور الذرات:</b><ul>${atoms.map(e=>`<li>${nm[e]} (${e}): ${ro[e]}</li>`).join('')}</ul>الروابط التساهمية تنشأ بمشاركة الذرات اللافلزية أزواجًا من الإلكترونات.</div>
+<div class="row"><button class="btn" id="qz">ابدئي الاختبار</button><button class="btn s" id="r1">إعادة التجربة</button><button class="btn s" id="r2">العودة إلى الأدوية</button></div>`;
+show('res');V=viewer($('#cv'),m);$('#zi').onclick=()=>V.zoom(1.2);$('#zo').onclick=()=>V.zoom(.83);$('#au').onclick=()=>V.auto();$('#qz').onclick=quiz;$('#r1').onclick=()=>lab(d);$('#r2').onclick=home}
+function quiz(){let i=0,sc=0;const qs=cur.q.map(q=>{const o=q[1].map((t,j)=>({t,c:j==q[2]})).sort(()=>Math.random()-.5);return{q:q[0],o}});
+const go=()=>{if(i>=qs.length){S.best[cur.id]=Math.max(S.best[cur.id]||0,sc);save();$('#quiz').innerHTML=`<div class="panel" style="text-align:center"><h2>نتيجتك: ${sc} من ${qs.length}</h2><p style="font-size:20px">${sc==3?'ممتازة! 🌟':sc>=2?'أحسنتِ، أنتِ قريبة من الإتقان':'حاولي مرة أخرى بعد مراجعة النموذج'}</p><div class="row"><button class="btn" id="a1">إعادة التجربة</button><button class="btn s" id="a2">مراجعة النموذج</button><button class="btn s" id="a3">العودة إلى الأدوية</button></div></div>`;$('#a1').onclick=()=>lab(cur);$('#a2').onclick=()=>{show('res')};$('#a3').onclick=home;return}
+const q=qs[i];$('#quiz').innerHTML=`<div class="panel"><div class="steps">${qs.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>سؤال ${i+1} من ${qs.length}</h2><p style="font-size:19px;font-weight:700">${q.q}</p>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}<div id="fb" style="font-weight:800;margin:8px 0"></div></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.j];document.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;x.classList.add(q.o[j].c?'ok':'no')});if(o.c)sc++;$('#fb').innerHTML=(o.c?'✅ إجابة صحيحة!':'❌ إجابة خاطئة. الصحيحة: '+q.o.find(x=>x.c).t)+'<br><button class="btn" id="nq" style="margin-top:8px">'+(i==qs.length-1?'عرض النتيجة':'السؤال التالي')+'</button>';$('#nq').onclick=()=>{i++;go()}})};
+go();show('quiz')}
+// ---- share
+$('#hb').onclick=home;
+$('#sb').onclick=()=>{const u=location.href,t='جرّبي لعبة «مختبر صناعة الأدوية – Chem Lab» التعليمية: ';$('#wa').href='https://wa.me/?text='+encodeURIComponent(t+u);$('#cm').textContent='';$('#ns').classList.toggle('hid',!navigator.share);$('#dlg').showModal();
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('#cm').textContent='تم نسخ الرابط ✓'}catch(e){const i=document.createElement('input');i.value=u;document.body.append(i);i.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}i.remove();$('#cm').textContent=ok?'تم نسخ الرابط ✓':'انسخي الرابط من شريط العنوان'}};
+$('#ns').onclick=()=>navigator.share({title:'Chem Lab',text:t,url:u}).catch(()=>{});$('#cl').onclick=()=>$('#dlg').close()};
+home();
+</script>
+</body>
+</html>
